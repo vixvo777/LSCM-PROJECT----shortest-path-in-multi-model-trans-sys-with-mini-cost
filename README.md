@@ -42,7 +42,7 @@ gati_shakti/
 
 1. Clone the Repository
 
-git clone [https://github.com/yourusername/gati-shakti-planner.git](https://github.com/yourusername/gati-shakti-planner.git)
+git clone https://github.com/vixvo777/LSCM-PROJECT----shortest-path-in-multi-model-trans-sys-with-mini-cost
 cd gati-shakti-planner
 
 
