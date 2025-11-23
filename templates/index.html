@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gati Shakti Planner</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Gati Shakti Network Planner</h1>
+        <p>Multimodal Logistics Optimization System</p>
+    </header>
+
+    <div class="grid-layout">
+        <!-- INPUT PANEL -->
+        <div class="panel input-panel">
+            <!-- Node Section -->
+            <div class="section">
+                <h3>1. Add Infrastructure</h3>
+                <div class="form-row">
+                    <input type="text" id="node-id" placeholder="Name (e.g. Port_A)">
+                    <select id="node-type">
+                        <option value="port">Port</option>
+                        <option value="rail">Rail Station</option>
+                        <option value="road">Road Junction</option>
+                        <option value="hub">Logistics Hub</option>
+                    </select>
+                    <button onclick="addNode()" class="btn-small">+</button>
+                </div>
+                <div id="node-list" class="list-box"></div>
+            </div>
+
+            <!-- Edge Section -->
+            <div class="section">
+                <h3>2. Add Connections</h3>
+                <div class="form-row">
+                    <select id="edge-source"><option>From...</option></select>
+                    <span>to</span>
+                    <select id="edge-target"><option>To...</option></select>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="edge-cost" placeholder="Cost (Time)" value="10">
+                    <input type="number" id="edge-cap" placeholder="Capacity" value="100">
+                    <button onclick="addEdge()" class="btn-small">Add Link</button>
+                </div>
+                <div id="edge-list" class="list-box"></div>
+            </div>
+
+            <!-- Calculate Section -->
+            <div class="section highlight">
+                <h3>3. Optimize Route</h3>
+                <div class="form-row">
+                    <select id="start-node"><option>Start</option></select>
+                    <select id="end-node"><option>End</option></select>
+                </div>
+                <button onclick="calculate()" class="btn-main">Calculate Shortest Path</button>
+            </div>
+
+            <button onclick="loadDemoData()" class="btn-link">Load Demo Data</button>
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div class="panel result-panel">
+            <div id="loading" class="hidden">Processing Optimization...</div>
+            
+            <div id="results" class="hidden">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <h4>Total Cost</h4>
+                        <span id="res-cost">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Optimal Path</h4>
+                        <span id="res-path" class="path-text">-</span>
+                    </div>
+                </div>
+
+                <!-- The Generated Graph Image -->
+                <div class="image-container">
+                    <img id="graph-img" src="" alt="Graph Visualization">
+                </div>
+
+                <div class="bottleneck-section">
+                    <h4>Critical Nodes (Bottlenecks)</h4>
+                    <ul id="res-bottlenecks"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
