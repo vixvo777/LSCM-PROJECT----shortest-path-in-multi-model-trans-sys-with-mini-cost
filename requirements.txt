@@ -1,1 +1,4 @@
-https://github.com/vixvo777/LSCM-PROJECT----shortest-path-in-multi-model-trans-sys-with-mini-cost
+Flask==3.0.0
+networkx==3.2.1
+matplotlib==3.8.2
+scipy==1.11.4
